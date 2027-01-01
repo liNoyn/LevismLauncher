@@ -1,0 +1,11 @@
+# Tools, unmodified sources for comparison, and builds
+/.toolchain/
+/upstream/
+/build/
+/build-engine/
+/dist/
+/release/
+/screenshots/
+# Prism Launcher's submodule; scripts/env.bat uses the vcpkg in .toolchain
+/launcher/cmake/vcpkg/
+__pycache__/

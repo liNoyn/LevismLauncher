@@ -1,0 +1,394 @@
+{
+" [installed]": [
+"ResourceDownload::ResourcePage"
+],
+"%1 (installed)": [
+"VersionProxyModel"
+],
+"&Launch": [
+"InstanceWindow",
+"LaunchController",
+"MainWindow",
+"MinecraftInstance"
+],
+"Add": [
+"LauncherPage",
+"ServersPage",
+"WorldListPage"
+],
+"Address": [
+"ServersModel",
+"ServersPage"
+],
+"Adventure": [
+"GameType"
+],
+"All": [
+"IconPickerDialog"
+],
+"Beta": [
+"ModFilterWidget"
+],
+"Browse": [
+"ExternalToolsPage",
+"ImportPage",
+"JavaSettingsWidget",
+"JavaWizardWidget",
+"LauncherPage",
+"MinecraftSettingsWidget"
+],
+"Cancel": [
+"BlockedModsDialog",
+"ChooseOfflineNameDialog",
+"CopyInstanceDialog",
+"ExportInstanceDialog",
+"ExportPackDialog",
+"ExportToModListDialog",
+"IconPickerDialog",
+"ImportResourceDialog",
+"InstallLoaderDialog",
+"Java::InstallDialog",
+"LaunchController",
+"MSALoginDialog",
+"NewComponentDialog",
+"NewInstanceDialog",
+"OptionalModDialog",
+"ProfileSelectDialog",
+"ProfileSetupDialog",
+"ResourceDownload::ResourcePage",
+"ReviewMessageBox",
+"ScrollMessageBox",
+"SelectReleaseDialog",
+"SkinManageDialog",
+"VersionSelectDialog"
+],
+"Change Version": [
+"ExternalResourcesPage",
+"VersionPage"
+],
+"Check": [
+"ExternalToolsPage"
+],
+"Check for Updates": [
+"ModFolderPage"
+],
+"Confirm Deletion": [
+"JavaPage",
+"MainWindow",
+"OtherLogsPage",
+"ScreenshotsPage",
+"SkinManageDialog",
+"WorldListPage"
+],
+"Confirm Removal": [
+"DataPackPage",
+"ExternalResourcesPage",
+"ModFolderPage",
+"ResourcePackPage",
+"ServersPage",
+"ShaderPackPage",
+"TexturePackPage",
+"VersionPage"
+],
+"Confirmation Needed": [
+"ResourceDownload::ResourceDownloadDialog"
+],
+"Context menu": [
+"AccountListPage",
+"ExternalResourcesPage",
+"ScreenshotsPage",
+"ServersPage",
+"SkinManageDialog",
+"VersionPage",
+"WorldListPage"
+],
+"Copy": [
+"ExportToModListDialog",
+"WorldListPage"
+],
+"Copy Instance": [
+"CopyInstanceDialog"
+],
+"Copy Seed": [
+"WorldListPage"
+],
+"Copy World": [
+"WorldListPage"
+],
+"Creative": [
+"GameType"
+],
+"Custom": [
+"CustomPage",
+"ExportToModListDialog",
+"IconPickerDialog"
+],
+"Delete": [
+"ScreenshotsPage",
+"WorldListPage"
+],
+"Download Mods": [
+"ModFolderPage"
+],
+"Download Packs": [
+"DataPackPage",
+"ResourcePackPage",
+"ShaderPackPage",
+"TexturePackPage"
+],
+"Enter a new name for the copy.": [
+"WorldListPage"
+],
+"Enter a new world name.": [
+"WorldListPage"
+],
+"Environment Variables": [
+"MinecraftSettingsWidget"
+],
+"Error": [
+"AccountListPage",
+"DataPackPage",
+"ExportInstanceDialog",
+"ExportPackDialog",
+"ExternalToolsPage",
+"FlamePage",
+"ImportPage",
+"InstanceTask",
+"Java::InstallDialog",
+"LaunchController",
+"LegacyFTB::Page",
+"MainWindow",
+"ManagedPackPage",
+"ModFolderPage",
+"Modrinth::ModpackListModel",
+"ModrinthPage",
+"NetworkJobFailedDialog",
+"OtherLogsPage",
+"ResourceDownload::ResourceDownloadDialog",
+"ResourceDownload::ResourceModel",
+"ResourcePackPage",
+"ResourceUpdateDialog",
+"ShaderPackPage",
+"TechnicPage",
+"TexturePackPage",
+"VersionPage",
+"VersionSelectWidget"
+],
+"Export List": [
+"ExternalResourcesPage"
+],
+"Game Mode": [
+"WorldList"
+],
+"Import": [
+"ImportPage"
+],
+"Install Loader": [
+"InstallLoaderDialog",
+"VersionPage"
+],
+"Join": [
+"ServersPage",
+"WorldListPage"
+],
+"Kill Minecraft?": [
+"LaunchController"
+],
+"Last Modified": [
+"DataPackFolderModel",
+"ModFolderModel",
+"ResourceFolderModel",
+"ResourcePackFolderModel",
+"TexturePackFolderModel"
+],
+"Last Played": [
+"WorldList"
+],
+"Latest": [
+"VersionProxyModel"
+],
+"Lock Updates": [
+"ExternalResourcesPage"
+],
+"Minecraft Server": [
+"QObject"
+],
+"Modpacks": [
+"IconPickerDialog"
+],
+"Mods": [
+"MainWindow",
+"ModFolderPage"
+],
+"Name": [
+"CopyInstanceDialog",
+"CreateShortcutDialog",
+"DataPackFolderModel",
+"EnvironmentVariables",
+"ExternalToolsPage",
+"Meta::Index",
+"ModFolderModel",
+"NewComponentDialog",
+"PackProfile",
+"ResourceFolderModel",
+"ResourcePackFolderModel",
+"ServersModel",
+"TexturePackFolderModel",
+"WorldList"
+],
+"Name:": [
+"CreateShortcutDialog"
+],
+"New Instance": [
+"NewInstanceDialog"
+],
+"No Minecraft version is selected.": [
+"CustomPage"
+],
+"No mod loader is selected.": [
+"CustomPage"
+],
+"No versions are currently available for Minecraft %1.": [
+"CustomPage"
+],
+"None": [
+"CustomPage"
+],
+"Offline": [
+"AccountList",
+"QObject"
+],
+"Online": [
+"ServersModel"
+],
+"Preview": [
+"AppearanceWidget"
+],
+"Provider": [
+"ModFolderModel",
+"ResourceFolderModel",
+"ResourcePackFolderModel",
+"TexturePackFolderModel"
+],
+"Refresh": [
+"CustomPage",
+"JavaPage",
+"ServersPage",
+"WorldListPage"
+],
+"Release": [
+"MinecraftSettingsWidget",
+"ModFilterWidget"
+],
+"Remove": [
+"JavaPage",
+"LauncherPage",
+"ServersPage",
+"VersionPage"
+],
+"Remove world icon to make the game re-generate it on next load.": [
+"WorldListPage"
+],
+"Rename": [
+"MainWindow",
+"ScreenshotsPage",
+"WorldListPage"
+],
+"Reset Icon": [
+"WorldListPage"
+],
+"Resource Packs": [
+"ResourcePackPage"
+],
+"Result": [
+"ExportToModListDialog"
+],
+"Review and confirm": [
+"ResourceDownload::ResourceDownloadDialog"
+],
+"Screenshots": [
+"MainWindow",
+"ScreenshotsPage"
+],
+"Search": [
+"ExternalResourcesPage",
+"LogPage",
+"OtherLogsPage",
+"VersionPage",
+"VersionSelectWidget"
+],
+"Servers": [
+"ServersPage"
+],
+"Size": [
+"DataPackFolderModel",
+"ModFolderModel",
+"ResourceFolderModel",
+"ResourcePackFolderModel",
+"TexturePackFolderModel",
+"WorldList"
+],
+"Spectator": [
+"GameType"
+],
+"Survival": [
+"GameType"
+],
+"Type": [
+"AccountList",
+"ProxyPage",
+"VersionProxyModel"
+],
+"Unlock Updates": [
+"ExternalResourcesPage"
+],
+"Value": [
+"EnvironmentVariables"
+],
+"Version": [
+"DataPackFolderModel",
+"ExportToModListDialog",
+"ModFolderModel",
+"PackProfile",
+"ResourceFolderModel",
+"ResourcePackFolderModel",
+"SelectReleaseAssetDialog",
+"SelectReleaseDialog",
+"TexturePackFolderModel",
+"VersionPage",
+"VersionProxyModel"
+],
+"View Folder": [
+"ScreenshotsPage",
+"WorldListPage"
+],
+"Warnings": [
+"DataPackPage",
+"MainWindow",
+"ManagedPackPage",
+"ModFolderPage",
+"ResourceDownload::ResourceDownloadDialog",
+"ResourcePackPage",
+"ResourceUpdateDialog",
+"ShaderPackPage",
+"TexturePackPage"
+],
+"World name": [
+"WorldListPage"
+],
+"World:": [
+"CreateShortcutDialog"
+],
+"Worlds": [
+"WorldListPage"
+],
+"You are about to remove \"%1\".\nThis is permanent and the server will be gone from your list forever (A LONG TIME).\n\nAre you sure?": [
+"ServersPage"
+],
+"You are about to remove the %n selected servers.\nThis is permanent and the servers will be gone from your list forever (A LONG TIME).\n\nAre you sure?": [
+"ServersPage"
+],
+"You have %n selected resources.\nAre you sure you want to close this dialog?": [
+"ResourceDownload::ResourceDownloadDialog"
+]
+}
