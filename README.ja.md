@@ -94,11 +94,15 @@ Prism Launcher は使いやすいけれど、Java 版専用です。LeviLauncher
 
 **手順**
 
-1. [Releases](https://github.com/liNoyn/LevismLauncher/releases) から `LevismLauncher-<バージョン>-windows-x64.zip` をダウンロードします。
-2. 好きな場所に展開して、`levismlauncher.exe` を起動します。インストールは要りません。
+1. [Releases](https://github.com/liNoyn/LevismLauncher/releases) から `LevismLauncher-<バージョン>-windows-x64-setup.exe` をダウンロードします。
+2. 実行して進めます。自分のユーザーにだけ入るので、管理者権限は要りません。
 3. 右上の**アカウント**からサインインします。
 4. **起動構成を追加**でバージョンを選びます。Mod を使うなら LeviLamina も選びます。
 5. **起動**を押します。
+
+インストールしたくないときは、`.zip` のほうをダウンロードして好きな場所に展開し、`levismlauncher.exe` を起動してください。自動更新はどちらでも使えます。
+
+アンインストールで消えるのはランチャーだけです。起動構成、ワールド、Mod は残ります。
 
 > [!IMPORTANT]
 > 署名のないプログラムなので、初回は「Windows によって PC が保護されました」と出ることがあります。このリポジトリの Releases からダウンロードしたものだけを実行してください。

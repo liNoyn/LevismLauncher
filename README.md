@@ -96,11 +96,15 @@ Levism Launcher puts the two together: if you know Prism, you already know your 
 
 **Steps**
 
-1. Download `LevismLauncher-<version>-windows-x64.zip` from [Releases](https://github.com/liNoyn/LevismLauncher/releases).
-2. Unpack it where you like and start `levismlauncher.exe`. Nothing has to be installed.
+1. Download `LevismLauncher-<version>-windows-x64-setup.exe` from [Releases](https://github.com/liNoyn/LevismLauncher/releases).
+2. Run it. It installs for you alone and needs no administrator.
 3. Sign in under **Accounts**.
 4. Choose **Add Instance**, pick a version, and choose a LeviLamina as well if you want mods.
 5. Press **Launch**.
+
+Would you rather not install anything? Take the `.zip` instead, unpack it where you like and start `levismlauncher.exe`. Both update themselves.
+
+Uninstalling removes only the launcher. Your instances, worlds and mods stay.
 
 > [!IMPORTANT]
 > The program is not signed, so Windows may show *Windows protected your PC* the first time.

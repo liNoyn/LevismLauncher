@@ -1,4 +1,4 @@
-# Makes release\LevismLauncher-<version>-windows-x64.zip from the builds (build-engine.bat, build.bat).
+# Makes release\LevismLauncher-<version>-windows-x64.zip and -setup.exe from the builds (build-engine.bat, build.bat).
 # -SourceUrl: where the source code of this version is. GPL-3.0 asks for it.
 param([string]$SourceUrl = "https://github.com/liNoyn/LevismLauncher")
 $ErrorActionPreference = "Stop"
@@ -78,3 +78,24 @@ if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
 [IO.File]::WriteAllText("$zip.sha256", "$hash  $name.zip`n")
 "$zip  $([math]::Round((Get-Item $zip).Length / 1MB, 1)) MB"
+
+$setup = Join-Path $release "$name-setup.exe"
+if (Test-Path $setup) { Remove-Item $setup }
+# The picture beside the first and the last page, for 200 %
+Add-Type -AssemblyName System.Drawing
+$side = Join-Path $release "side.bmp"
+$picture = New-Object Drawing.Bitmap 328, 628, ([Drawing.Imaging.PixelFormat]::Format24bppRgb)
+$canvas = [Drawing.Graphics]::FromImage($picture)
+$canvas.InterpolationMode = "HighQualityBicubic"
+$fill = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Object Drawing.Point 0, 0), (New-Object Drawing.Point 0, 628), ([Drawing.Color]::FromArgb(242, 246, 238)), ([Drawing.Color]::FromArgb(206, 224, 190))
+$canvas.FillRectangle($fill, 0, 0, 328, 628)
+$logo = [Drawing.Image]::FromFile("$root\docs\images\logo.png")
+$canvas.DrawImage($logo, 64, 170, 200, 200)
+$canvas.Dispose(); $logo.Dispose()
+$picture.Save($side, [Drawing.Imaging.ImageFormat]::Bmp); $picture.Dispose()
+& "$toolchain\nsis-3.13\makensis.exe" /V2 /WX "/DSIDE=$side" "/DVERSION=$version" "/DSTAGE=$stage" "/DICON=$root\launcher\program_info\levismlauncher.ico" "/DOUT=$setup" "$PSScriptRoot\installer.nsi"
+Remove-Item $side
+if ($LASTEXITCODE -ne 0) { throw "makensis failed" }
+$hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
+[IO.File]::WriteAllText("$setup.sha256", "$hash  $name-setup.exe`n")
+"$setup  $([math]::Round((Get-Item $setup).Length / 1MB, 1)) MB"

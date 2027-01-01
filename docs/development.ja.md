@@ -34,7 +34,7 @@ scripts\build.bat
 scripts\install.bat        (dist\ に出力)
 ```
 
-配布用の zip は `powershell -ExecutionPolicy Bypass -File scripts\package.ps1` で `release\` に作ります。VC++ の部品とライセンス文も入ります。公開するときは、タグをバージョン番号（例 `0.2.0`）にした GitHub の Release に、この zip を名前を変えずに付けます。ランチャーの更新確認はこれを見ます。バージョン番号は `launcher/CMakeLists.txt` の `Launcher_VERSION_*` です。
+配布用の zip とインストーラーは `powershell -ExecutionPolicy Bypass -File scripts\package.ps1` で `release\` に作ります。VC++ の部品とライセンス文も入ります。インストーラー (`scripts/installer.nsi`) には、`.toolchain\nsis-3.13` に展開した [NSIS](https://nsis.sourceforge.io/) 3.13 が必要です。公開するときは、タグをバージョン番号（例 `0.2.0`）にした GitHub の Release に、zip とインストーラーを名前を変えずに付けます。ランチャーの更新確認は zip を見ます（インストーラーで入れた場合も同じです）。バージョン番号は `launcher/CMakeLists.txt` の `Launcher_VERSION_*` です。
 
 `scripts/errs.sh` はビルドしてエラーだけを表示します。テストは `scripts\test.bat`、`engine` フォルダで `go test ./internal/cli` です。
 

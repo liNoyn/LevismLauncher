@@ -598,6 +598,15 @@ void PrismUpdaterApp::moveAndFinishUpdate(const QDir& target)
         FS::copy(m_updateLogPath, failMarker).overwrite(true)();
     } else {
         logUpdate(tr("Update succeed."));
+#ifdef Q_OS_WIN32
+        // The version in the list of apps of Windows, when the installer put this there
+        QSettings app("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\" + BuildConfig.LAUNCHER_NAME,
+                      QSettings::NativeFormat);
+        const auto location = app.value("InstallLocation").toString();
+        if (!location.isEmpty() && QDir(location) == target) {
+            app.setValue("DisplayVersion", BuildConfig.printableVersionString());
+        }
+#endif
         auto successMarker = FS::PathCombine(m_dataPath, ".prism_launcher_update.success");
         FS::copy(m_updateLogPath, successMarker).overwrite(true)();
     }

@@ -45,9 +45,10 @@ The environment variable `LEVISM_ENGINE` names another `levi-engine.exe` to use.
 ### Releasing
 
 Set `Launcher_VERSION_*` in `launcher/CMakeLists.txt`, build, and run
-`powershell -ExecutionPolicy Bypass -File scripts\package.ps1`. It writes the zip, with the Visual C++ runtime and the licences, to `release\`.
+`powershell -ExecutionPolicy Bypass -File scripts\package.ps1`. It writes the zip, with the Visual C++ runtime and the licences, and the installer to `release\`.
+The installer (`scripts/installer.nsi`) needs [NSIS](https://nsis.sourceforge.io/) 3.13 unpacked to `.toolchain\nsis-3.13`.
 
-Publish a GitHub release whose tag is the version (such as `0.2.0`) and attach the zip under its own name. The update check of the launcher looks for that.
+Publish a GitHub release whose tag is the version (such as `0.2.0`) and attach the zip and the installer under their own names. The update check of the launcher looks for the zip, also where the installer was used.
 
 ## Translating
 
