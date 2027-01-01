@@ -163,8 +163,10 @@ func New(o Options) (*Host, error) {
 	}
 	ready := make(chan result, 1)
 	go func() {
+		// Never unlocked, so the thread ends with the window instead of going
+		// back to the pool: dialogs leave COM set up on it in a way (a
+		// single-threaded apartment) that later work there cannot change.
 		runtime.LockOSThread()
-		defer runtime.UnlockOSThread()
 		if err := registerClass(); err != nil {
 			ready <- result{err: err}
 			return

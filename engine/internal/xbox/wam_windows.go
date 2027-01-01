@@ -55,12 +55,45 @@ func requestWAMToken(ctx context.Context, scope, expectedAccount string, hwnd ui
 	if err := ctx.Err(); err != nil {
 		return "", "", err
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	if err := initializeWAM(roInitMultithreaded); err != nil {
-		return "", "", err
+	var token, account string
+	err := onWAMThread(func() (err error) {
+		token, account, err = requestWAMTokenHere(ctx, scope, expectedAccount, hwnd, dispatch)
+		return err
+	})
+	return token, account, err
+}
+
+// onWAMThread runs fn on a thread in the multithreaded apartment. A thread
+// that something else left in a single-threaded one cannot be changed
+// (RPC_E_CHANGED_MODE); it is given up, and another one is taken.
+func onWAMThread(fn func() error) error {
+	const changedMode = 0x80010106
+	var err error
+	for range 64 {
+		again := false
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			runtime.LockOSThread()
+			if err = initializeWAM(roInitMultithreaded); err != nil {
+				var oleErr *ole.OleError
+				again = errors.As(err, &oleErr) && uint32(oleErr.Code()) == changedMode
+				return // still locked: the thread ends here
+			}
+			defer runtime.UnlockOSThread()
+			defer uninitializeWAM()
+			err = fn()
+		}()
+		<-done
+		if !again {
+			break
+		}
 	}
-	defer uninitializeWAM()
+	return err
+}
+
+// requestWAMTokenHere is requestWAMToken on a thread of onWAMThread.
+func requestWAMTokenHere(ctx context.Context, scope, expectedAccount string, hwnd uintptr, dispatch func(func())) (string, string, error) {
 	manager, err := ole.RoGetActivationFactory("Windows.Security.Authentication.Web.Core.WebAuthenticationCoreManager", ole.NewGUID(core.GUIDiWebAuthenticationCoreManagerStatics))
 	if err != nil {
 		return "", "", err
