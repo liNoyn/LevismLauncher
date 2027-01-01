@@ -1,91 +1,183 @@
+<div align="center">
+
+<img alt="Levism Launcher" src="docs/images/logo.png" width="128">
+
 # Levism Launcher
 
-[English](README.md)
+**Prism Launcher の使い心地を、統合版 Minecraft に。**
 
-Prism Launcher の画面で Minecraft 統合版 (Bedrock, Windows) を管理するランチャーです。中身は LeviLauncher のエンジンです。
-Prism Launcher と LeviLauncher のどちらの公式版でもなく、Mojang や Microsoft とも関係ありません。
+バージョンも Mod も違う統合版を、起動構成ごとに分けていくつでも。<br>
+中で動くのは LeviLauncher のエンジン。LeviLamina と Mod もワンクリックで入ります。
+
+<a href="https://www.minecraft.net/"><img alt="Minecraft: 統合版 (Bedrock)" src="https://img.shields.io/badge/Minecraft-%E7%B5%B1%E5%90%88%E7%89%88%20%28Bedrock%29-62B47A?style=flat-square"></a>
+<a href="#導入"><img alt="Windows: 10 | 11 (x64)" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20%28x64%29-0078D4?style=flat-square"></a>
+<a href="#翻訳"><img alt="言語: 日本語ほか多数" src="https://img.shields.io/badge/%E8%A8%80%E8%AA%9E-%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%BB%E3%81%8B%E5%A4%9A%E6%95%B0-8A63D2?style=flat-square"></a>
+<a href="LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-C4282D?style=flat-square&logo=gnu&logoColor=white"></a>
+
+[ダウンロード](https://github.com/liNoyn/LevismLauncher/releases) · [できること](#できること) · [導入](#導入) · [よくある質問](#よくある質問) · [ビルド](docs/development.ja.md)
+
+[English](README.md) | **日本語**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-ja-dark.png">
+  <img alt="2つのグループに起動構成が並んだ Levism Launcher のメイン画面" src="docs/images/main-ja-light.png" width="720">
+</picture>
+
+</div>
+
+> [!NOTE]
+> Levism Launcher は、[Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) と [LeviLauncher](https://github.com/LiteLDev/LeviLauncher) を組み合わせた**派生版**です。どちらの公式版でも**なく**、Mojang や Microsoft とも関係ありません。
+
+## なぜ作ったか
+
+Prism Launcher は使いやすいけれど、Java 版専用です。LeviLauncher は統合版のことなら何でもできます。Levism Launcher はその2つを1つにしました。Prism を使ったことがあれば、そのまま迷わず使えます。
+
+| Prism Launcher から | LeviLauncher から |
+| --- | --- |
+| 画面、メニュー、操作の流れ | 統合版のダウンロードと導入（GDK / UWP、正式版 / プレビュー版） |
+| グループ、アイコン、メモ、プレイ時間 | LeviLamina と LeviMC の Mod カタログ |
+| テーマ、アイコンセット、そして猫 | パック、ワールド、サーバー、バックアップ、Modパック (`.mcmodpack`) |
+| たくさんの言語への翻訳 | Microsoft アカウントと所有の確認 |
 
 ## できること
 
-- バージョンや Mod の違う Minecraft を、起動構成として分けて管理する
-- [LeviLamina](https://github.com/LiteLDev/LeviLamina) と Mod をカタログから入れて、更新・固定・オンオフする
-- リソースパック、ビヘイビアーパック、スキンパック、ワールド、サーバー、スクリーンショットを管理する
-- バックアップ、Mod を変更前に戻す、Modパック (`.mcmodpack`) の書き出しと取り込み
-- Prism Launcher のテーマ、グループ、多言語表示
+### Mod がひと目でわかる
 
-Java 版には対応していません。
+<div align="center">
 
-## 使い方
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/mods-ja-dark.png">
+  <img alt="アイコン、バージョン、提供元が並んだ起動構成の Mod 画面" src="docs/images/mods-ja-light.png" width="820">
+</picture>
 
-1. [Releases](https://github.com/liNoyn/LevismLauncher/releases) から `LevismLauncher-<バージョン>-windows-x64.zip` をダウンロードして、好きな場所に展開します。
-2. `levismlauncher.exe` を起動します。署名がないので、初回は Windows の警告が出ることがあります。
-3. Minecraft をダウンロードするには、Minecraft を持っている Microsoft アカウントでのサインインが必要です。
+</div>
 
-新しいバージョンがあるかを1日1回確認して、あれば知らせます。上のバーの「更新」で自分で確認することもできます。自動の確認は設定で止められます。
+- [LeviLamina](https://github.com/LiteLDev/LeviLamina) の導入もバージョン変更も、同じウィンドウから
+- まとめて更新。動いている版のまま固定したい Mod は「更新をロック」
+- チェックを付け外しするだけでオンオフ
+- **以前の状態に戻す**：Mod を変える前に控えを取るので、更新で壊れてもすぐ元どおり
 
-不具合は [Issues](https://github.com/liNoyn/LevismLauncher/issues) へお願いします。ログに個人情報が入っていないか、貼る前に確認してください。
+### ランチャーの中でカタログを検索
 
-## 構成
+<div align="center">
+<img alt="LeviLamina の Mod カタログを開いたダウンロード画面" src="docs/images/download-ja.png" width="820">
+</div>
 
-- `dist/levismlauncher.exe` … 起動するファイル
-- `launcher/` … Prism Launcher を改造した Qt/C++ の UI。追加分は `launcher/launcher/levi/`
-- `engine/` … LeviLauncher。追加分は `cmd/levi-engine`、`internal/cli/engine.go`、`internal/cli/cmd_instance_clone.go`
-- `upstream/` … 比較用の無改造ソース（リポジトリには入っていません。`scripts/translations.py` が `upstream/PrismLauncher` を使います）
-- `.toolchain/` … ビルド用ツール（このフォルダの中だけで完結）
+- LeviMC のカタログを検索して、説明を読んで、バージョンを選ぶだけ
+- 必要な前提 Mod も一緒に入ります
 
-## 仕組み
+### Modパックにして配る
 
-UI は操作のたびに `levi-engine.exe <コマンド> --json` を実行し、結果の JSON を表示します。
-進捗は標準エラー出力に JSON で1行ずつ届き、標準入力に `cancel` と書くと中止します。
+<div align="center">
+<img alt="見られたくない設定が外れた状態の、Modパック書き出し画面" src="docs/images/export-ja.png" width="520">
+</div>
 
-インスタンス、Mod、ワールド、アカウントは LeviLauncher と同じ場所 (`%LOCALAPPDATA%\LeviLauncher`) を使います。
-グループ、アイコン、メモ、プレイ時間だけを `%APPDATA%\LevismLauncher` に保存します。
+- 起動構成を `.mcmodpack` に書き出して、別の PC で取り込めます
+- 入れる設定は1ファイルずつ選べます。**サーバーやワールドに関係していそうなもの、PC のフォルダーの場所が入っているものは、最初から外してあります**
+- 取り込んでも、すでにある自分の設定は上書きしません
 
-## ビルド
+### そのほかにも
 
-必要なものは Visual Studio 2022 Build Tools (C++) と、`.toolchain` に置く次のものです。リポジトリには入っていません。
+- **ワールド**：取り込み、書き出し、複製、ゲームルールの変更、ワールドごとのパック選び
+- **パック**：リソースパック、ビヘイビアーパック、スキンパック
+- **サーバー、スクリーンショット、ゲーム設定、ログ**も1か所で
+- **バックアップ**：ゲームデータと Mod を保存。戻すとき、その後に変わったものはどちらを残すか選べます
+- **ごみ箱**：消した起動構成も元に戻せます
+- **更新**：新しいバージョンを1日1回確認し、了承すると入れ替えます
 
-- `.toolchain\Qt\6.10.3\msvc2022_64` … Qt 6.10.3（qtnetworkauth と qtimageformats も）
-- `.toolchain\goroot\go` … Go 1.27.3
-- `.toolchain\vcpkg` … [vcpkg](https://github.com/microsoft/vcpkg) の `8e3f3fc6`（`bootstrap-vcpkg.bat` を実行しておく）
-- `.toolchain\xmake` … xmake（最初に `LeviLauncher.dll` を作るときだけ）
+## 導入
 
-`scripts\deps.bat` で C++ のライブラリを用意してから、次の順に実行します。
+**必要なもの**
 
-```
-scripts\build-engine.bat
-scripts\configure.bat      (最初の1回)
-scripts\build.bat
-scripts\install.bat        (dist\ に出力)
-```
+- Windows 10（バージョン 1903 以降）または Windows 11、64 ビット
+- 統合版 Minecraft を持っている Microsoft アカウント
 
-配布用の zip は `powershell -ExecutionPolicy Bypass -File scripts\package.ps1` で `release\` に作ります。
-VC++ の部品とライセンス文も入ります。
-公開するときは、タグをバージョン番号（例 `0.2.0`）にした GitHub の Release に、この zip を名前を変えずに付けます。ランチャーの更新確認はこれを見ます。
-バージョン番号は `launcher/CMakeLists.txt` の `Launcher_VERSION_*` です。
+**手順**
 
-`scripts/errs.sh` はビルドしてエラーだけを表示します。テストは `scripts\test.bat`、`engine` フォルダで `go test ./internal/cli` です。
+1. [Releases](https://github.com/liNoyn/LevismLauncher/releases) から `LevismLauncher-<バージョン>-windows-x64.zip` をダウンロードします。
+2. 好きな場所に展開して、`levismlauncher.exe` を起動します。インストールは要りません。
+3. 右上の**アカウント**からサインインします。
+4. **起動構成を追加**でバージョンを選びます。Mod を使うなら LeviLamina も選びます。
+5. **起動**を押します。
 
-環境変数 `LEVISM_ENGINE` で別の `levi-engine.exe` を指定できます。
-`APPDATA` と `LOCALAPPDATA` を別のフォルダに向け、`--dir <フォルダ>` を付けて起動すると、本番データに触れずに試せます。
+> [!IMPORTANT]
+> 署名のないプログラムなので、初回は「Windows によって PC が保護されました」と出ることがあります。このリポジトリの Releases からダウンロードしたものだけを実行してください。
+
+Visual C++ の部品など、PC に足りないものがありそうなときは、**設定 → Levi エンジン → 問題を修復**で、Minecraft と Mod に必要なものを確認できます。
+
+## よくある質問
+
+<details>
+<summary><b>もう LeviLauncher を使っています。データは消えませんか？</b></summary>
+<br>
+
+消えません。同じフォルダー (`%LOCALAPPDATA%\LeviLauncher`) を使うので、起動構成、Mod、ワールド、アカウントがそのまま出てきます。両方を使い続けても大丈夫です。そのため、こちらで起動構成を消すと LeviLauncher からも消えます。
+
+</details>
+
+<details>
+<summary><b>Java 版でも使えますか？</b></summary>
+<br>
+
+使えません。Java 版には [Prism Launcher](https://prismlauncher.org/) をどうぞ。
+
+</details>
+
+<details>
+<summary><b>macOS、Linux、Android、iOS 版はありますか？</b></summary>
+<br>
+
+Windows 版だけです。LeviLauncher には macOS 版と [Android 版](https://github.com/LiteLDev/LeviLauncher-Android)があります。
+
+</details>
+
+<details>
+<summary><b>CurseForge はどこですか？</b></summary>
+<br>
+
+今は入っていません。自分でダウンロードしたパックやアドオンは「ファイルを追加」で入れられます。
+
+</details>
+
+<details>
+<summary><b>Minecraft を買わずに遊べますか？</b></summary>
+<br>
+
+遊べません。アカウントがゲームを持っているかを確認します。
+
+</details>
+
+## 困ったとき、不具合を見つけたとき
+
+[Issues](https://github.com/liNoyn/LevismLauncher/issues) で教えてください。次のことが書いてあると助かります。
+
+- 何をしたか、どうなるはずが、どうなったか
+- ランチャーのバージョン（**ヘルプ → Levism Launcherについて**）と Minecraft のバージョン
+- ログ（**ヘルプ → ログを表示**）。個人情報が入っていないか、先に確認してください
 
 ## 翻訳
 
-言語の一覧と本体の翻訳は Prism Launcher のものです（選んだときにダウンロードします）。
-Prism にない文言だけを `launcher/launcher/levi/lang/<言語>.json` に置いています。言語名は Prism の一覧と同じ書き方です（`ja`、`pt_BR`、`zh_TW` など）。
+Prism Launcher にある言語はすべて選べます。このランチャーだけの文言も、次の言語ではすべて訳してあります。日本語、English、简体中文、繁體中文、한국어、Deutsch、Français、Español、Português (Brasil)、Русский
 
-```
-python scripts/translations.py          (抜けや %1 の数の違いを調べ、lang/errors などを作り直す)
-python scripts/translations.py it       (lang/it.json に、足りない文言を空で書き足す)
-```
+すべてを母語話者が確認したわけではありません。おかしな所は [`launcher/launcher/levi/lang`](launcher/launcher/levi/lang) で直せます。1言語1ファイルです。[詳しくはこちら](docs/development.ja.md#翻訳)
 
-`lang/errors/` は LeviLauncher の翻訳ファイルから作ったエンジンのエラー文です。直接は編集しません。
+## ビルド
+
+ソースコード、ビルド、公開の手順は[開発ガイド](docs/development.ja.md)にまとめてあります。
+
+## 謝辞
+
+Levism Launcher は、次のプロジェクトの上に成り立っています。
+
+- [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) と、その前身の PolyMC、MultiMC：画面
+- [LeviLauncher](https://github.com/LiteLDev/LeviLauncher)（LeviMC）：エンジン
+- [LeviLamina](https://github.com/LiteLDev/LeviLamina) と、Mod を作っているすべての人
+
+気に入ったら、ぜひ元のプロジェクトも応援してください。
 
 ## ライセンス
 
-GPL-3.0-only。[Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) (`launcher/COPYING.md`) と
-[LeviLauncher](https://github.com/LiteLDev/LeviLauncher) (`engine/COPYING`, `engine/THIRD_PARTY_NOTICES`) を改変したものです。
-配布するときはソースコードも公開してください。どちらのプロジェクトの公式版でもありません。
+元のプロジェクトと同じ [GPL-3.0-only](LICENSE) です。それぞれの表示は
+[`launcher/COPYING.md`](launcher/COPYING.md) と [`engine/THIRD_PARTY_NOTICES`](engine/THIRD_PARTY_NOTICES) にあります。
 
-CurseForge は今は使っていません。LeviLauncher の API キーは取り除いてあります。使うときは自分のキーを取得し、
-`engine/internal/curseforge/apikey.go` から渡るようにして、`launcher/launcher/levi/ui/DownloadDialog.h` の `HasCurseForge` を `true` にします。
+Minecraft は Mojang Synergies AB の商標です。
