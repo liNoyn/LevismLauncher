@@ -1523,11 +1523,14 @@ endif()
 
 # Set basic compiler warning/error flags for all targets
 get_directory_property(Launcher_TARGETS BUILDSYSTEM_TARGETS)
+cmake_path(NATIVE_PATH CMAKE_SOURCE_DIR LEVISM_SOURCE_ROOT)
 foreach(target ${Launcher_TARGETS})
     # TODO: Fix unused parameter warnings (/wd4100, -Wno-unused-parameter, etc)
     if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
         target_compile_options(${target} PRIVATE
             /W4 /permissive- /wd4100
+            # Keep the folder this is built in out of the programs (__FILE__)
+            $<$<CXX_COMPILER_ID:MSVC>:/d1trimfile:${LEVISM_SOURCE_ROOT}>
             $<$<STREQUAL:${CMAKE_CXX_COMPILER_ID},Clang>:-Wno-missing-field-initializers -Wno-missing-designated-field-initializers>
         )
         # /STACK sets the stack reserve size, ATL's pack list needs 3-4 MiB as of November 2022, provide 8 MiB

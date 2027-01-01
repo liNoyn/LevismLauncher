@@ -64,6 +64,13 @@ Get-ChildItem $stage -Recurse -File | Where-Object IsReadOnly | ForEach-Object {
 $files = @(Get-ChildItem $stage | ForEach-Object Name) + "manifest.txt"
 [IO.File]::WriteAllText("$stage\manifest.txt", ($files -join "`n") + "`n")
 
+# Nobody needs to know who built it
+foreach ($file in Get-ChildItem $stage -Recurse -File) {
+    $bytes = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($file.FullName))
+    $wide = [Text.Encoding]::GetEncoding(28591).GetString([Text.Encoding]::Unicode.GetBytes("\Users\$env:USERNAME"))
+    if ($bytes.IndexOf("\Users\$env:USERNAME", [StringComparison]::OrdinalIgnoreCase) -ge 0 -or $bytes.Contains($wide)) { throw "$($file.Name) contains the folder of the user" }
+}
+
 $zip = Join-Path $release "$name.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 & "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $release "LevismLauncher"
