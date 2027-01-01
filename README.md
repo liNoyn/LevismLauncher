@@ -1,64 +1,96 @@
 # Levism Launcher
 
-Prism Launcher の UI で Minecraft 統合版 (Bedrock) を管理するランチャーです。中身は LeviLauncher のエンジンです。
+[日本語](README.ja.md)
 
-- `dist/levismlauncher.exe` … 起動するファイル
-- `launcher/` … Prism Launcher を改造した Qt/C++ の UI。追加分は `launcher/launcher/levi/`
-- `engine/` … LeviLauncher。追加分は `cmd/levi-engine`、`internal/cli/engine.go`、`internal/cli/cmd_instance_clone.go`
-- `upstream/` … 比較用の無改造ソース（リポジトリには入っていません。`scripts/translations.py` が `upstream/PrismLauncher` を使います）
-- `.toolchain/` … ビルド用ツール（このフォルダの中だけで完結）
+A launcher for Minecraft Bedrock Edition on Windows with the interface of Prism Launcher, running on the engine of LeviLauncher.
+It is not an official version of either, and not affiliated with Mojang or Microsoft.
 
-## 仕組み
+## What it does
 
-UI は操作のたびに `levi-engine.exe <コマンド> --json` を実行し、結果の JSON を表示します。
-進捗は標準エラー出力に JSON で1行ずつ届き、標準入力に `cancel` と書くと中止します。
+- Keeps several Minecraft versions and mod setups apart, each as an instance
+- Installs [LeviLamina](https://github.com/LiteLDev/LeviLamina) and its mods from the catalogue; updates them, locks them, turns them on and off
+- Manages resource, behavior and skin packs, worlds, servers and screenshots
+- Makes backups, brings mods back to how they were before a change, and exports and imports modpacks (`.mcmodpack`)
+- Has the themes, groups and languages of Prism Launcher
 
-インスタンス、Mod、ワールド、アカウントは LeviLauncher と同じ場所 (`%LOCALAPPDATA%\LeviLauncher`) を使います。
-グループ、アイコン、メモ、プレイ時間だけを `%APPDATA%\LevismLauncher` に保存します。
+Java Edition is not supported.
 
-## ビルド
+## Using it
 
-必要なものは Visual Studio 2022 Build Tools (C++) と、`.toolchain` に置く次のものです。リポジトリには入っていません。
+1. Download `LevismLauncher-<version>-windows-x64.zip` from [Releases](https://github.com/liNoyn/LevismLauncher/releases) and unpack it where you like.
+2. Start `levismlauncher.exe`. It is not signed, so Windows may show a warning the first time.
+3. To download Minecraft, sign in with a Microsoft account that owns it.
 
-- `.toolchain\Qt\6.10.3\msvc2022_64` … Qt 6.10.3（qtnetworkauth と qtimageformats も）
-- `.toolchain\goroot\go` … Go 1.27.3
-- `.toolchain\vcpkg` … [vcpkg](https://github.com/microsoft/vcpkg) の `8e3f3fc6`（`bootstrap-vcpkg.bat` を実行しておく）
-- `.toolchain\xmake` … xmake（最初に `LeviLauncher.dll` を作るときだけ）
+The launcher looks for a new version once a day and tells you about it. You can also check with Update in the toolbar, and turn the automatic check off in the settings.
 
-`scripts\deps.bat` で C++ のライブラリを用意してから、次の順に実行します。
+Please report problems under [Issues](https://github.com/liNoyn/LevismLauncher/issues). Check logs for personal information before you post them.
+
+## Layout
+
+- `launcher/`: the interface, a modified Prism Launcher (Qt/C++). Our additions are in `launcher/launcher/levi/`.
+- `engine/`: LeviLauncher (Go). Our additions are `cmd/levi-engine` and parts of `internal/`.
+- `scripts/`: build, test and packaging
+- `dist/`: where the build is installed (not in the repository)
+- `upstream/`: unmodified sources for comparison (not in the repository; `scripts/translations.py` needs `upstream/PrismLauncher`)
+- `.toolchain/`: the build tools (not in the repository)
+
+## How it works
+
+For every action the interface runs `levi-engine.exe <command> --json` and shows the resulting JSON.
+Progress arrives on standard error, one JSON object per line. Writing `cancel` to standard input stops the command.
+
+Instances, mods, worlds and accounts are in the same place as those of LeviLauncher (`%LOCALAPPDATA%\LeviLauncher`).
+Only groups, icons, notes and play time are kept in `%APPDATA%\LevismLauncher`.
+
+## Building
+
+You need the Visual Studio 2022 Build Tools (C++) and, in `.toolchain`:
+
+- `.toolchain\Qt\6.10.3\msvc2022_64`: Qt 6.10.3, with qtnetworkauth and qtimageformats
+- `.toolchain\goroot\go`: Go 1.27.3
+- `.toolchain\vcpkg`: [vcpkg](https://github.com/microsoft/vcpkg) at `8e3f3fc6`, after running `bootstrap-vcpkg.bat`
+- `.toolchain\xmake`: xmake, only for the first build of `LeviLauncher.dll`
+
+Run `scripts\deps.bat` once for the C++ libraries, then:
 
 ```
 scripts\build-engine.bat
-scripts\configure.bat      (最初の1回)
+scripts\configure.bat      (the first time)
 scripts\build.bat
-scripts\install.bat        (dist\ に出力)
+scripts\install.bat        (into dist\)
 ```
 
-配布用の zip は `powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -SourceUrl <ソースの URL>` で `release\` に作ります。
-VC++ の部品とライセンス文も入ります。バージョン番号は `launcher/CMakeLists.txt` の `Launcher_VERSION_*` です。
+`scripts/errs.sh` builds and shows only errors. The tests are `scripts\test.bat`, and `go test ./internal/cli` in `engine`.
 
-`scripts/errs.sh` はビルドしてエラーだけを表示します。テストは `scripts\test.bat`、`engine` フォルダで `go test ./internal/cli` です。
+The environment variable `LEVISM_ENGINE` names another `levi-engine.exe` to use. To try things without touching your own data, point
+`APPDATA` and `LOCALAPPDATA` to other folders and start the launcher with `--dir <folder>`.
 
-環境変数 `LEVISM_ENGINE` で別の `levi-engine.exe` を指定できます。
-`APPDATA` と `LOCALAPPDATA` を別のフォルダに向け、`--dir <フォルダ>` を付けて起動すると、本番データに触れずに試せます。
+### Releasing
 
-## 翻訳
+Set `Launcher_VERSION_*` in `launcher/CMakeLists.txt`, build, and run
+`powershell -ExecutionPolicy Bypass -File scripts\package.ps1`. It writes the zip, with the Visual C++ runtime and the licences, to `release\`.
 
-言語の一覧と本体の翻訳は Prism Launcher のものです（選んだときにダウンロードします）。
-Prism にない文言だけを `launcher/launcher/levi/lang/<言語>.json` に置いています。言語名は Prism の一覧と同じ書き方です（`ja`、`pt_BR`、`zh_TW` など）。
+Publish a GitHub release whose tag is the version (such as `0.2.0`) and attach the zip under its own name. The update check of the launcher looks for that.
+
+## Translating
+
+The list of languages and most translations are those of Prism Launcher, downloaded when a language is chosen.
+Only texts that Prism does not have are here, in `launcher/launcher/levi/lang/<language>.json`, named as in Prism's list (`ja`, `pt_BR`, `zh_TW`).
 
 ```
-python scripts/translations.py          (抜けや %1 の数の違いを調べ、lang/errors などを作り直す)
-python scripts/translations.py it       (lang/it.json に、足りない文言を空で書き足す)
+python scripts/translations.py          (finds missing texts and wrong placeholders, rebuilds lang/errors)
+python scripts/translations.py it       (adds the missing texts to lang/it.json, empty, to fill in)
 ```
 
-`lang/errors/` は LeviLauncher の翻訳ファイルから作ったエンジンのエラー文です。直接は編集しません。
+`lang/errors/` holds the error messages of the engine, made from the translations of LeviLauncher. Do not edit it by hand.
 
-## ライセンス
+The translations other than Japanese were not checked by native speakers. Corrections are welcome.
 
-GPL-3.0-only。[Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) (`launcher/COPYING.md`) と
-[LeviLauncher](https://github.com/LiteLDev/LeviLauncher) (`engine/COPYING`, `engine/THIRD_PARTY_NOTICES`) を改変したものです。
-配布するときはソースコードも公開してください。どちらのプロジェクトの公式版でもありません。
+## Licence
 
-CurseForge は今は使っていません。LeviLauncher の API キーは取り除いてあります。使うときは自分のキーを取得し、
-`engine/internal/curseforge/apikey.go` から渡るようにして、`launcher/launcher/levi/ui/DownloadDialog.h` の `HasCurseForge` を `true` にします。
+GPL-3.0-only. This is a modification of [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) (`launcher/COPYING.md`)
+and [LeviLauncher](https://github.com/LiteLDev/LeviLauncher) (`engine/COPYING`, `engine/THIRD_PARTY_NOTICES`).
+If you pass it on, pass on the source code, too.
+
+CurseForge is not used at present, and the API key of LeviLauncher was removed. To use it, get a key of your own, have
+`engine/internal/curseforge/apikey.go` return it, and set `HasCurseForge` in `launcher/launcher/levi/ui/DownloadDialog.h` to `true`.

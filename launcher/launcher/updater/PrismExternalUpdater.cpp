@@ -126,12 +126,15 @@ void PrismExternalUpdater::checkForUpdates(bool triggeredByUser) const
         auto err = proc.error();
         qDebug() << "Failed to start updater after 5 seconds."
                  << "reason:" << err << proc.errorString();
-        auto msgBox =
-            QMessageBox(QMessageBox::Information, tr("Update Check Failed"),
-                        tr("Failed to start after 5 seconds\nReason: %1.").arg(proc.errorString()), QMessageBox::Ok, priv->parent);
-        msgBox.setMinimumWidth(460);
-        msgBox.adjustSize();
-        msgBox.exec();
+        // A check that nobody asked for does not interrupt when it fails
+        if (triggeredByUser) {
+            auto msgBox =
+                QMessageBox(QMessageBox::Information, tr("Update Check Failed"),
+                            tr("Failed to start after 5 seconds\nReason: %1.").arg(proc.errorString()), QMessageBox::Ok, priv->parent);
+            msgBox.setMinimumWidth(460);
+            msgBox.adjustSize();
+            msgBox.exec();
+        }
         priv->lastCheck = QDateTime::currentDateTime();
         priv->settings->setValue("last_check", priv->lastCheck.toString(Qt::ISODate));
         priv->settings->sync();
@@ -146,13 +149,15 @@ void PrismExternalUpdater::checkForUpdates(bool triggeredByUser) const
         auto output = proc.readAll();
         qDebug() << "Updater failed to close after 60 seconds."
                  << "reason:" << err << proc.errorString();
-        auto msgBox =
-            QMessageBox(QMessageBox::Information, tr("Update Check Failed"),
-                        tr("Updater failed to close 60 seconds\nReason: %1.").arg(proc.errorString()), QMessageBox::Ok, priv->parent);
-        msgBox.setDetailedText(output);
-        msgBox.setMinimumWidth(460);
-        msgBox.adjustSize();
-        msgBox.exec();
+        if (triggeredByUser) {
+            auto msgBox =
+                QMessageBox(QMessageBox::Information, tr("Update Check Failed"),
+                            tr("Updater failed to close 60 seconds\nReason: %1.").arg(proc.errorString()), QMessageBox::Ok, priv->parent);
+            msgBox.setDetailedText(output);
+            msgBox.setMinimumWidth(460);
+            msgBox.adjustSize();
+            msgBox.exec();
+        }
         priv->lastCheck = QDateTime::currentDateTime();
         priv->settings->setValue("last_check", priv->lastCheck.toString(Qt::ISODate));
         priv->settings->sync();
@@ -182,8 +187,8 @@ void PrismExternalUpdater::checkForUpdates(bool triggeredByUser) const
             break;
         case 1:
             // there was an error
-            {
-                qDebug() << "Updater subprocess error" << qPrintable(stdError);
+            qDebug() << "Updater subprocess error" << qPrintable(stdError);
+            if (triggeredByUser) {
                 auto msgBox = QMessageBox(QMessageBox::Warning, tr("Update Check Error"),
                                           tr("There was an error running the update check."), QMessageBox::Ok, priv->parent);
                 msgBox.setDetailedText(QString(stdError));
@@ -209,8 +214,8 @@ void PrismExternalUpdater::checkForUpdates(bool triggeredByUser) const
             break;
         default:
             // unknown error code
-            {
-                qDebug() << "Updater exited with unknown code" << exitCode;
+            qDebug() << "Updater exited with unknown code" << exitCode;
+            if (triggeredByUser) {
                 auto msgBox = QMessageBox(QMessageBox::Information, tr("Unknown Update Error"),
                                           tr("The updater exited with an unknown condition.\nExit Code: %1").arg(QString::number(exitCode)),
                                           QMessageBox::Ok, priv->parent);

@@ -12,7 +12,7 @@ set(Launcher_CommonName "LevismLauncher")
 set(Launcher_DisplayName "Levism Launcher")
 set(Launcher_AppID "io.github.levism.LevismLauncher")
 set(Launcher_Domain "levism.github.io")
-set(Launcher_Git "https://github.com/LiteLDev/LeviLauncher")
+set(Launcher_Git "https://github.com/liNoyn/LevismLauncher")
 
 set(Launcher_Name "${Launcher_CommonName}" PARENT_SCOPE)
 set(Launcher_DisplayName "${Launcher_DisplayName}" PARENT_SCOPE)

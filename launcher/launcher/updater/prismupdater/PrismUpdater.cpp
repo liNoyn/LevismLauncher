@@ -34,6 +34,7 @@
 #include <QFileInfo>
 #include <QMessageBox>
 #include <QNetworkProxy>
+#include <QRegularExpression>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QProcess>
@@ -71,6 +72,13 @@ void appDebugOutput(QtMsgType type, const QMessageLogContext& context, const QSt
         QTextStream(stderr) << out.toLocal8Bit();
         fflush(stderr);
     }
+}
+
+/// The version of a tag such as 0.2.0 or v0.2.0
+Version versionOfTag(const QString& tag)
+{
+    static const QRegularExpression s_prefix("^v(?=\\d)");
+    return Version(QString(tag).remove(s_prefix));
 }
 }  // namespace
 
@@ -322,7 +330,7 @@ PrismUpdaterApp::PrismUpdaterApp(int& argc, char** argv) : QApplication(argc, ar
     m_printOnly = parser.isSet("list");
     auto userVersion = parser.value("install-version");
     if (!userVersion.isEmpty()) {
-        m_userSelectedVersion = Version(userVersion);
+        m_userSelectedVersion = versionOfTag(userVersion);
     }
     m_selectUI = parser.isSet("select-ui");
     m_allowDowngrade = parser.isSet("allow-downgrade");
@@ -701,7 +709,6 @@ QList<GitHubReleaseAsset> PrismUpdaterApp::validReleaseArtifacts(const GitHubRel
         if (!forPlatform) {
             qDebug() << "Rejecting" << asset.name << "because platforms do not match";
         }
-        bool forPortable = assetName.contains("portable");
         if (forPlatform && assetName.contains("legacy") && !platform.contains("legacy")) {
             qDebug() << "Rejecting" << asset.name << "because platforms do not match";
             forPlatform = false;
@@ -710,8 +717,9 @@ QList<GitHubReleaseAsset> PrismUpdaterApp::validReleaseArtifacts(const GitHubRel
             qDebug() << "Rejecting" << asset.name << "because architecture does not match";
             forPlatform = false;
         }
-        if (forPlatform && platform.contains("windows") && !m_isPortable && assetIsArchive) {
-            qDebug() << "Rejecting" << asset.name << "because it is not an installer";
+        // There is one archive for Windows, for every kind of install, and no installer
+        if (forPlatform && !assetIsArchive) {
+            qDebug() << "Rejecting" << asset.name << "because it is not an archive";
             forPlatform = false;
         }
 
@@ -725,7 +733,7 @@ QList<GitHubReleaseAsset> PrismUpdaterApp::validReleaseArtifacts(const GitHubRel
             }
         }
 
-        if (((m_isPortable && forPortable) || (!m_isPortable && !forPortable)) && forPlatform) {
+        if (forPlatform) {
             qDebug() << "Accepting" << asset.name;
             valid.append(asset);
         }
@@ -1043,6 +1051,12 @@ void PrismUpdaterApp::backupAppDir()
                 "tls",
                 "qt.conf",
                 "Qt*.dll",
+                "levi-engine.exe",
+                "msvcp140*.dll",
+                "vcruntime140*.dll",
+                "concrt140.dll",
+                "translations",
+                "licenses",
             });
         }
         logUpdate("manifest.txt empty or missing. making best guess at files to back up.");
@@ -1111,6 +1125,7 @@ void PrismUpdaterApp::backupAppDir()
 std::optional<QDir> PrismUpdaterApp::unpackArchive(const QFileInfo& archive)
 {
     auto tempExtractPath = FS::PathCombine(m_dataPath, "prism_launcher_update_release");
+    FS::deletePath(tempExtractPath);  // what the last update left
     FS::ensureFolderPathExists(tempExtractPath);
     auto tmpExtractDir = QDir(tempExtractPath);
 
@@ -1124,6 +1139,12 @@ std::optional<QDir> PrismUpdaterApp::unpackArchive(const QFileInfo& archive)
         return std::nullopt;
     }
 
+    // The archive has everything in one folder
+    const auto exeName = BuildConfig.LAUNCHER_APP_BINARY_NAME + ".exe";
+    const auto folders = tmpExtractDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    if (!tmpExtractDir.exists(exeName) && folders.size() == 1 && QDir(tmpExtractDir.filePath(folders.first())).exists(exeName)) {
+        tmpExtractDir.cd(folders.first());
+    }
     return tmpExtractDir;
 }
 
@@ -1260,7 +1281,7 @@ Result<int> PrismUpdaterApp::parseReleasePage(const QByteArray* response)
         TRY_INTO(release.draft, Json::requireBoolean(obj, "draft"))
         TRY_INTO(release.prerelease, Json::requireBoolean(obj, "prerelease"))
         release.body = obj["body"].toString();
-        release.version = Version(release.tag_name);
+        release.version = versionOfTag(release.tag_name);
 
         TRY_INTO(const auto& releaseAssetsObj, Json::requireArray(obj, "assets"))
         for (auto assetJson : releaseAssetsObj) {

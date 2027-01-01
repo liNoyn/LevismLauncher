@@ -318,6 +318,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
         connect(newsLabel, &QAbstractButton::clicked, this, &MainWindow::newsButtonClicked);
         connect(m_newsChecker.get(), &NewsChecker::newsLoaded, this, &MainWindow::updateNewsLabel);
+        connect(m_newsChecker.get(), &NewsChecker::newsLoadingFailed, this, &MainWindow::updateNewsLabel);
         updateNewsLabel();
     }
 

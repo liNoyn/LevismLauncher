@@ -1,6 +1,6 @@
 # Makes release\LevismLauncher-<version>-windows-x64.zip from the builds (build-engine.bat, build.bat).
 # -SourceUrl: where the source code of this version is. GPL-3.0 asks for it.
-param([string]$SourceUrl = "")
+param([string]$SourceUrl = "https://github.com/liNoyn/LevismLauncher")
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot
 $toolchain = Join-Path $root ".toolchain"
@@ -51,12 +51,19 @@ Groups, icons and notes are in %APPDATA%\LevismLauncher.
 A modified Prism Launcher on the engine of LeviLauncher, under GPL-3.0-only (licenses\).
 It is not an official version of either, and not affiliated with Mojang or Microsoft.
 "@
-if ($SourceUrl) { $readme += "`r`nSource code: $SourceUrl`r`n" } else { Write-Warning "No -SourceUrl: say where the source code is before you give the file to others (GPL-3.0)." }
+$readme += "`r`nSource code and bug reports: $SourceUrl`r`n"
 [IO.File]::WriteAllText("$stage\README.txt", $readme)
 
-foreach ($needed in "levismlauncher.exe", "levi-engine.exe", "vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll", "Qt6Core.dll", "platforms\qwindows.dll") {
+foreach ($needed in "levismlauncher.exe", "levi-engine.exe", "vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll", "Qt6Core.dll", "levismlauncher_updater.exe", "platforms\qwindows.dll") {
     if (-not (Test-Path "$stage\$needed")) { throw "$needed is missing" }
 }
+# Some licences come from a read-only cache
+Get-ChildItem $stage -Recurse -File | Where-Object IsReadOnly | ForEach-Object { $_.IsReadOnly = $false }
+
+# What an update takes away and puts in
+$files = @(Get-ChildItem $stage | ForEach-Object Name) + "manifest.txt"
+[IO.File]::WriteAllText("$stage\manifest.txt", ($files -join "`n") + "`n")
+
 $zip = Join-Path $release "$name.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 & "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $release "LevismLauncher"
