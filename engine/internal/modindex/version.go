@@ -237,7 +237,22 @@ func wildcardRange(token string) (lo, hi Semver, all, ok bool) {
 	return Semver{}, Semver{}, false, false
 }
 
-var comparatorPattern = regexp.MustCompile(`^(>=|<=|>|<|=)\s*(.+)$`)
+var comparatorPattern = regexp.MustCompile(`^(>=|<=|>|<|=|~|\^)\s*(.+)$`)
+
+// operatorSpace is the space a range may have after an operator.
+var operatorSpace = regexp.MustCompile(`([<>=~^])\s+`)
+
+// caretEnd is the first version above "^v": a change of the leftmost number
+// that is not 0.
+func caretEnd(v Semver) Semver {
+	switch {
+	case v.Major > 0:
+		return Semver{Major: v.Major + 1}
+	case v.Minor > 0:
+		return Semver{Minor: v.Minor + 1}
+	}
+	return Semver{Patch: v.Patch + 1}
+}
 
 func tokenMatches(target Semver, token string) bool {
 	token = strings.TrimSpace(token)
@@ -259,6 +274,10 @@ func tokenMatches(target Semver, token string) bool {
 			return c > 0
 		case "<":
 			return c < 0
+		case "~":
+			return c >= 0 && compareCore(target, Semver{Major: v.Major, Minor: v.Minor + 1}) < 0
+		case "^":
+			return c >= 0 && compareCore(target, caretEnd(v)) < 0
 		}
 		return c == 0
 	}
@@ -274,13 +293,26 @@ func tokenMatches(target Semver, token string) bool {
 
 // InRange reports whether the LeviLamina version satisfies a range
 // expression: space-separated tokens that must all match, each a comparator
-// (>=, <=, >, <, =), a wildcard (*, x, 1.x, 1.2.*) or an exact version.
+// (>=, <=, >, <, =, ~, ^), a wildcard (*, x, 1.x, 1.2.*) or an exact version.
+// "||" separates alternatives, one of which must match. These are the ranges
+// the package manager reads.
 func InRange(version, expr string) bool {
 	target, ok := ParseSemver(version)
 	if !ok {
 		return false
 	}
-	tokens := strings.Fields(expr)
+	for _, alt := range strings.Split(expr, "||") {
+		if matchesAll(target, alt) {
+			return true
+		}
+	}
+	return false
+}
+
+// matchesAll reports whether target matches every token of expr, which must
+// have at least one.
+func matchesAll(target Semver, expr string) bool {
+	tokens := strings.Fields(operatorSpace.ReplaceAllString(expr, "$1"))
 	if len(tokens) == 0 {
 		return false
 	}
@@ -308,27 +340,17 @@ func Compatible(version string, ranges []string) bool {
 // GameCompatible reports whether the game version of an instance
 // ("1.21.50.07") satisfies any of the ranges of dependencies on the client
 // game: its version a.b.c, or a.b.c-patch.d for a range naming a patch,
-// in a range read as InRange reads one, with "||" between alternatives.
+// in a range read as InRange reads one.
 func GameCompatible(game string, ranges []string) bool {
 	gv, ok := versions.ParseGame(strings.TrimSpace(game))
 	if !ok {
 		return false
 	}
 	for _, r := range ranges {
-		if inAnyRange(gv.Release, r) {
+		if InRange(gv.Release, r) {
 			return true
 		}
-		if gv.Patch != nil && *gv.Patch != "" && strings.Contains(r, "-patch") && inAnyRange(*gv.Patch, r) {
-			return true
-		}
-	}
-	return false
-}
-
-// inAnyRange is InRange of a range whose alternatives "||" separates.
-func inAnyRange(version, expr string) bool {
-	for _, alt := range strings.Split(expr, "||") {
-		if InRange(version, alt) {
+		if gv.Patch != nil && *gv.Patch != "" && strings.Contains(r, "-patch") && InRange(*gv.Patch, r) {
 			return true
 		}
 	}

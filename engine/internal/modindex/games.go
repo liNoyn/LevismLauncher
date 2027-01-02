@@ -109,7 +109,7 @@ func (idx *Index) dependencyRanges(self string, deps map[string]string) (ll, gam
 		}
 		var file *File
 		for i := range v.Files { // newest first
-			if inAnyRange(v.Files[i].Version, n.rng) {
+			if InRange(v.Files[i].Version, n.rng) {
 				file = &v.Files[i]
 				break
 			}

@@ -225,6 +225,21 @@ func moneyVariant(t *testing.T) Variant {
 	return v
 }
 
+// A package may name the LeviLamina versions it runs on with "||".
+func TestDecideLoaderAlternatives(t *testing.T) {
+	db := NormalizeLoaderDB(map[string][]string{"1.26.60.05": {"26.60.14", "26.60.13", "26.60.8"}})
+	v := Variant{Files: []File{{Version: "0.1.1-beta", LLRanges: []string{"26.60.8 || 26.60.14"}, Games: []string{"1.26.60"}}}}
+	for _, c := range []struct {
+		installed string
+		needs     bool
+	}{{"26.60.14", false}, {"26.60.8", false}, {"26.60.13", true}} {
+		p := Decide(PlanInput{Variant: v, GameVersion: "1.26.60.05", DB: db, Loader: InstallState{Installed: true, InstalledVersion: c.installed}})
+		if p.Blocker != "" || p.NeedsLoader != c.needs || c.needs && p.LoaderVersion != "26.60.14" {
+			t.Errorf("with LeviLamina %s: %+v", c.installed, p)
+		}
+	}
+}
+
 func TestDecide(t *testing.T) {
 	v := moneyVariant(t)
 	db := fixtureDB()
